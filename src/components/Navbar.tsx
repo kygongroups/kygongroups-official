@@ -7,10 +7,10 @@ import { useSiteFlow, type SectionId } from "../context/SiteFlowContext";
 import { KygonLogo } from "./KygonLogo";
 
 function getSectionFromPath(path: string): SectionId {
-  if (path === "/about") return "about";
-  if (path === "/divisions") return "divisions";
-  if (path === "/products") return "products";
-  if (path === "/contact") return "contact";
+  if (path.startsWith("/about")) return "about";
+  if (path.startsWith("/divisions")) return "divisions";
+  if (path.startsWith("/products")) return "products";
+  if (path.startsWith("/contact")) return "contact";
   return "home";
 }
 

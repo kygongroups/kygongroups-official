@@ -1,14 +1,12 @@
 import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
+import { Link } from "react-router-dom";
 import divisionsCards from "../../assets/divisions-cards.png";
 import { DIVISIONS } from "../../data/siteData";
-import { useSiteFlow } from "../../context/SiteFlowContext";
 import { DivisionIcon } from "../ProductIcons";
 import { AmbientFloat, KYGON_EASE, PulsingDot, ScrollReveal } from "../MotionPrimitives";
 
 export function DivisionsSection() {
-  const { navigateToSection } = useSiteFlow();
-
   return (
     <section
       id="divisions"
@@ -72,40 +70,40 @@ export function DivisionsSection() {
         {/* 6 Division Cards Grid matching Reference 3 */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {DIVISIONS.map((division, idx) => (
-            <motion.article
+            <motion.div
               key={division.id}
               initial={{ opacity: 0, y: 24 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: "some" }}
               transition={{ duration: 0.45, delay: idx * 0.06, ease: KYGON_EASE }}
-              className="group kygon-card kygon-card-hover rounded-[20px] px-6 py-6 flex items-center justify-between gap-4"
             >
-              <div className="flex items-center gap-5 min-w-0">
-                <div className="shrink-0 transition-transform duration-300 group-hover:scale-110">
-                  <DivisionIcon iconKey={division.iconKey} />
-                </div>
-                <div className="min-w-0">
-                  <h3 className="text-[19px] font-bold text-[#0A0A0D] group-hover:text-[#D90416] transition-colors">
-                    {division.title}
-                  </h3>
-                  <p className="mt-1 text-[13.5px] leading-snug text-[#4B5563]">
-                    {division.description}
-                  </p>
-                </div>
-              </div>
-
-              <button
-                type="button"
-                onClick={() =>
-                  navigateToSection("contact", { subject: division.inquirySubject })
-                }
-                aria-label={`Inquire about ${division.title}`}
-                title={`Inquire about ${division.title}`}
-                className="shrink-0 w-10 h-10 rounded-full bg-[#FDECEC] text-[#D90416] group-hover:bg-[#D90416] group-hover:text-white flex items-center justify-center transition-all duration-200 cursor-pointer"
+              <Link
+                to={`/divisions/${division.id}`}
+                aria-label={`Explore ${division.title}`}
+                className="group kygon-card kygon-card-hover rounded-[20px] px-6 py-6 flex items-center justify-between gap-4 h-full focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D90416]/40"
               >
-                <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5" />
-              </button>
-            </motion.article>
+                <div className="flex items-center gap-5 min-w-0">
+                  <div className="shrink-0 transition-transform duration-300 group-hover:scale-110">
+                    <DivisionIcon iconKey={division.iconKey} />
+                  </div>
+                  <div className="min-w-0">
+                    <h3 className="text-[19px] font-bold text-[#0A0A0D] group-hover:text-[#D90416] transition-colors">
+                      {division.title}
+                    </h3>
+                    <p className="mt-1 text-[13.5px] leading-snug text-[#4B5563]">
+                      {division.description}
+                    </p>
+                  </div>
+                </div>
+
+                <span
+                  aria-hidden="true"
+                  className="shrink-0 w-10 h-10 rounded-full bg-[#FDECEC] text-[#D90416] group-hover:bg-[#D90416] group-hover:text-white flex items-center justify-center transition-all duration-200"
+                >
+                  <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5" />
+                </span>
+              </Link>
+            </motion.div>
           ))}
         </div>
       </div>
