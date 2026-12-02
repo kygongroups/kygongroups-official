@@ -123,9 +123,9 @@ export function Footer() {
             </div>
 
             {/* Connect With Us */}
-            <div className="lg:col-span-3 lg:border-l lg:border-white/15 lg:pl-7">
+            <div className="lg:col-span-3 lg:border-l lg:border-white/15 lg:pl-5">
               <h3 className="text-[16px] font-bold text-white mb-4">Connect With Us</h3>
-              <div className="flex flex-wrap items-center gap-2">
+              <div className="flex flex-wrap items-center gap-1.5">
                 {SOCIAL_LINKS.map((social) => {
                   const Icon = social.icon;
                   return (
