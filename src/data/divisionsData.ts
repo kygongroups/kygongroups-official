@@ -247,7 +247,7 @@ export const DIVISION_DETAILS: Record<DivisionItem["id"], DivisionDetail> = {
         title: "Bioinformatics & Sequence AI",
         description:
           "Deep learning architectures analyzing genomic and biomedical sequences to surface early risk insights.",
-        tag: "DeepGeneLens",
+        tag: "Sequence AI",
         icon: "cpu",
       },
       {
@@ -307,7 +307,7 @@ export const DIVISION_DETAILS: Record<DivisionItem["id"], DivisionDetail> = {
         category: "Healthcare & Genomics",
         title: "DNA & Clinical Pattern Intelligence",
         summary:
-          "Sequence analysis models powering DeepGeneLens to detect disease-linked genetic signatures.",
+          "Sequence analysis models built to surface disease-linked genetic signatures.",
         outcome: "Faster research screening",
       },
       {
