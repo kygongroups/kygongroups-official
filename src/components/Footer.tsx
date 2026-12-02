@@ -1,4 +1,4 @@
-import { Calendar, Github, Instagram, Linkedin, Mail, MapPin, Phone, Youtube } from "lucide-react";
+import { Calendar, Facebook, Github, Instagram, Linkedin, Mail, MapPin, Phone, Youtube } from "lucide-react";
 import { motion } from "framer-motion";
 import { COMPANY_CONTACT, FOOTER_QUICK_LINKS } from "../data/siteData";
 import { useSiteFlow, type SectionId } from "../context/SiteFlowContext";
@@ -13,10 +13,15 @@ function XIcon({ className = "w-4 h-4" }: { className?: string }) {
 }
 
 const SOCIAL_LINKS = [
-  { label: "LinkedIn", href: "https://www.linkedin.com", icon: Linkedin },
-  { label: "Instagram", href: "https://www.instagram.com", icon: Instagram },
+  { label: "LinkedIn", href: "https://www.linkedin.com/company/kygongroups/", icon: Linkedin },
+  { label: "Instagram", href: "https://www.instagram.com/kygongroups/", icon: Instagram },
+  {
+    label: "Facebook",
+    href: "https://www.facebook.com/profile.php?id=61596982298013",
+    icon: Facebook,
+  },
   { label: "YouTube", href: "https://www.youtube.com", icon: Youtube },
-  { label: "GitHub", href: "https://github.com", icon: Github },
+  { label: "GitHub", href: "https://github.com/kygongroups", icon: Github },
   { label: "X", href: "https://x.com", icon: XIcon },
 ];
 
@@ -120,7 +125,7 @@ export function Footer() {
             {/* Connect With Us */}
             <div className="lg:col-span-3 lg:border-l lg:border-white/15 lg:pl-7">
               <h3 className="text-[16px] font-bold text-white mb-4">Connect With Us</h3>
-              <div className="flex flex-wrap items-center gap-2.5">
+              <div className="flex flex-wrap items-center gap-2">
                 {SOCIAL_LINKS.map((social) => {
                   const Icon = social.icon;
                   return (
@@ -132,7 +137,7 @@ export function Footer() {
                       target="_blank"
                       rel="noreferrer"
                       aria-label={social.label}
-                      className="w-10 h-10 rounded-lg border border-white/15 bg-white/[0.04] hover:border-[#D90416] hover:bg-[#D90416] text-white flex items-center justify-center transition-colors duration-200"
+                      className="w-9 h-9 rounded-lg border border-white/15 bg-white/[0.04] hover:border-[#D90416] hover:bg-[#D90416] text-white flex items-center justify-center transition-colors duration-200"
                     >
                       <Icon className="w-4 h-4" />
                     </motion.a>
