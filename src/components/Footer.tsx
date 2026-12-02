@@ -65,7 +65,7 @@ export function Footer() {
 
           <div className="relative z-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-6 items-start">
             {/* Brand Column */}
-            <div className="lg:col-span-4 lg:pr-6">
+            <div className="lg:col-span-4 xl:col-span-3 lg:pr-4">
               <button
                 type="button"
                 onClick={() => navigateToSection("home")}
@@ -132,9 +132,9 @@ export function Footer() {
             </div>
 
             {/* Connect With Us */}
-            <div className="lg:col-span-3 lg:border-l lg:border-white/15 lg:pl-5">
+            <div className="lg:col-span-3 xl:col-span-4 lg:border-l lg:border-white/15 lg:pl-6">
               <h3 className="text-[16px] font-bold text-white mb-4">Connect With Us</h3>
-              <div className="flex flex-wrap items-center gap-1.5">
+              <div className="flex flex-wrap items-center gap-2">
                 {SOCIAL_LINKS.map((social) => {
                   const Icon = social.icon;
                   return (
@@ -146,7 +146,7 @@ export function Footer() {
                       target="_blank"
                       rel="noreferrer"
                       aria-label={social.label}
-                      className="w-9 h-9 xl:w-8 xl:h-8 rounded-lg border border-white/15 bg-white/[0.04] hover:border-[#D90416] hover:bg-[#D90416] text-white flex items-center justify-center transition-colors duration-200"
+                      className="w-9 h-9 rounded-lg border border-white/15 bg-white/[0.04] hover:border-[#D90416] hover:bg-[#D90416] text-white flex items-center justify-center transition-colors duration-200"
                     >
                       <Icon className="w-4 h-4" />
                     </motion.a>
