@@ -61,8 +61,8 @@ export function Footer() {
                 <KygonLogo variant="footerBadge" className="h-14 sm:h-16 w-auto" />
               </button>
               <p className="text-[14px] leading-relaxed text-white/80 max-w-xs">
-                A technology and innovation group building intelligent products and digital
-                solutions for a better tomorrow.
+                A technology and innovation group building intelligent products, digital
+                solutions, and games we develop and launch for a better tomorrow.
               </p>
             </div>
 

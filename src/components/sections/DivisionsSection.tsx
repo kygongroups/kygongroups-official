@@ -42,8 +42,8 @@ export function DivisionsSection() {
 
             <ScrollReveal delay={0.14}>
               <p className="text-[16.5px] sm:text-[18px] leading-relaxed text-[#27272A] max-w-[540px]">
-                Specialized teams working across technology, innovation, media and
-                real-world solutions to create lasting impact.
+                Specialized teams across software, game development and launches, AI,
+                media, and real-world solutions creating lasting impact.
               </p>
             </ScrollReveal>
           </div>

@@ -79,8 +79,8 @@ export function HeroSection() {
               transition={{ duration: 0.5, delay: 0.16, ease: KYGON_EASE }}
               className="text-[16px] sm:text-[18px] xl:text-[18.5px] leading-relaxed text-[#4B5563] max-w-[530px]"
             >
-              We build intelligent software, AI-powered products, digital platforms and
-              innovative solutions.
+              We build intelligent software, AI-powered products, digital platforms, and
+              develop and launch engaging games.
             </motion.p>
 
             <motion.div

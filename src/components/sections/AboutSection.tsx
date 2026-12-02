@@ -70,7 +70,8 @@ export function AboutSection({ showJourneyDetails = false }: AboutSectionProps) 
             <ScrollReveal delay={0.12}>
               <p className="text-[16.5px] sm:text-[18px] leading-relaxed text-[#27272A] max-w-[530px]">
                 A technology and innovation group building intelligent software, digital
-                platforms, and next-generation solutions that create real-world impact.
+                platforms, and next-generation solutions—and developing and launching games
+                that create real-world impact.
               </p>
             </ScrollReveal>
 
@@ -181,9 +182,9 @@ export function AboutSection({ showJourneyDetails = false }: AboutSectionProps) 
                   <span className="text-[#D90416]">One Unified Purpose</span>
                 </h3>
                 <p className="text-[16px] leading-relaxed text-[#4B5563]">
-                  Across software engineering, AI research, analytics, creative media, and
-                  ventures, Kygon Groups brings specialized teams together to turn bold ideas
-                  into dependable digital products.
+                  Across software engineering, AI research, analytics, creative media, game
+                  development, and ventures, Kygon Groups brings specialized teams together
+                  to turn bold ideas into dependable digital products and launched games.
                 </p>
                 <div className="pt-2 flex flex-wrap gap-3">
                   <button

@@ -70,7 +70,7 @@ export const DIVISIONS: DivisionItem[] = [
   {
     id: "kygon-tech",
     title: "Kygon Tech",
-    description: "Software, web and mobile solutions for businesses and institutions.",
+    description: "Software, web, mobile, and end-to-end game development and launches.",
     iconKey: "tech",
     inquirySubject: "Kygon Tech — Software, Web & Mobile",
   },
@@ -91,14 +91,14 @@ export const DIVISIONS: DivisionItem[] = [
   {
     id: "kygon-media",
     title: "Kygon Media",
-    description: "Digital media, branding and creative production.",
+    description: "Digital media, branding, game launch visuals and creative production.",
     iconKey: "media",
     inquirySubject: "Kygon Media — Branding & Creative",
   },
   {
     id: "kygon-innovation",
     title: "Kygon Innovation",
-    description: "R&D, prototypes and next-gen product development.",
+    description: "R&D, prototypes, game concepts and next-gen product development.",
     iconKey: "innovation",
     inquirySubject: "Kygon Innovation — R&D & Prototypes",
   },
@@ -169,6 +169,7 @@ export const CONTACT_SUBJECT_OPTIONS = [
   "Kygon Media — Branding & Creative",
   "Kygon Innovation — R&D & Prototypes",
   "Kygon Ventures — Partnerships",
+  "Game Development & Launch",
   "Product Inquiry — Sport Recycle",
   "Product Inquiry — CPI Platform",
   "Product Inquiry — Kygon BusTrack",

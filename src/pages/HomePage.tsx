@@ -45,7 +45,7 @@ export function HomePage() {
     <>
       <PageMeta
         title="Kygon Groups | Building Tomorrow's Technology, Today."
-        description="We build intelligent software, AI-powered products, digital platforms and innovative solutions."
+        description="We build intelligent software, AI-powered products, digital platforms, and develop and launch engaging games."
       />
       <SectionRail />
       <HeroSection />

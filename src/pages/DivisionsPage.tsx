@@ -6,7 +6,7 @@ export function DivisionsPage() {
     <>
       <PageMeta
         title="Our Divisions | Kygon Groups"
-        description="Multiple Divisions, A Unified Vision. Specialized teams working across technology, innovation, media and real-world solutions to create lasting impact."
+        description="Multiple Divisions, A Unified Vision. Specialized teams across software, game development and launches, AI, media, and real-world solutions creating lasting impact."
       />
       <DivisionsSection />
     </>

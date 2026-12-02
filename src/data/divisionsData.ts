@@ -4,6 +4,7 @@ export type CapabilityIconKey =
   | "code"
   | "globe"
   | "smartphone"
+  | "gamepad"
   | "cloud"
   | "shield"
   | "workflow"
@@ -84,7 +85,7 @@ export const DIVISION_DETAILS: Record<DivisionItem["id"], DivisionDetail> = {
     headlineLead: "Scalable Software,",
     headlineAccent: "Engineered for Growth.",
     summary:
-      "End-to-end software, web platforms, and mobile applications built with clean architecture, high reliability, and seamless user experience for businesses and institutions.",
+      "End-to-end software, web platforms, mobile apps, and interactive games—developed and launched with clean architecture and high reliability for businesses, institutions, and players.",
     inquirySubject: "Kygon Tech — Software, Web & Mobile",
     metrics: [
       { value: "99.9%", label: "Target Platform Uptime" },
@@ -131,11 +132,11 @@ export const DIVISION_DETAILS: Record<DivisionItem["id"], DivisionDetail> = {
         icon: "shield",
       },
       {
-        title: "System Integration & Modernization",
+        title: "Game Development & Launch",
         description:
-          "Upgrading legacy workflows into unified, real-time digital operations without business disruption.",
-        tag: "Modernization",
-        icon: "workflow",
+          "Designing, engineering, and launching interactive 2D/3D mobile, web, and multiplayer games from concept to release.",
+        tag: "Games & Launch",
+        icon: "gamepad",
       },
     ],
     processTitle: "How Kygon Tech Delivers",
@@ -171,6 +172,7 @@ export const DIVISION_DETAILS: Record<DivisionItem["id"], DivisionDetail> = {
       "Node.js",
       "Python & FastAPI",
       "Flutter / React Native",
+      "Unity / Unreal / WebGL",
       "PostgreSQL",
       "Docker & Cloud",
       "REST & GraphQL",
@@ -191,11 +193,11 @@ export const DIVISION_DETAILS: Record<DivisionItem["id"], DivisionDetail> = {
         outcome: "Built for rapid user adoption",
       },
       {
-        category: "Commerce & Mobility",
-        title: "QR & Payment-Enabled Mobile Workflows",
+        category: "Game Development",
+        title: "Original Games Built & Launched",
         summary:
-          "Instant scan-and-pay mobile journeys for smart mobility, EV stations, and retail checkouts.",
-        outcome: "Frictionless customer transactions",
+          "Interactive web and mobile games engineered from core mechanics through store launch and live updates.",
+        outcome: "Engaging player launches",
       },
     ],
     ctaTitle: "Ready to Engineer Your Next Platform?",
@@ -484,9 +486,9 @@ export const DIVISION_DETAILS: Record<DivisionItem["id"], DivisionDetail> = {
         icon: "palette",
       },
       {
-        title: "Motion Graphics & Product Reels",
+        title: "Motion Graphics & Launch Trailers",
         description:
-          "Crisp 2D/3D explainer animations, launch teasers, and UI showcase films that command attention.",
+          "Crisp 2D/3D explainer animations, game launch trailers, and UI showcase films that command attention.",
         tag: "Motion Studio",
         icon: "film",
       },
@@ -625,10 +627,10 @@ export const DIVISION_DETAILS: Record<DivisionItem["id"], DivisionDetail> = {
         icon: "compass",
       },
       {
-        title: "Experimental Product Lab",
+        title: "Experimental Product & Game Lab",
         description:
-          "Testing new platform mechanics, gamified learning engines, and novel consumer experiences.",
-        tag: "Product Lab",
+          "Testing new game prototypes, gamified mechanics, and novel interactive consumer experiences.",
+        tag: "Game & R&D Lab",
         icon: "flask",
       },
       {
