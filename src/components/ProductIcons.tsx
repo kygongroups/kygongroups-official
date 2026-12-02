@@ -3,9 +3,9 @@ import {
   BusFront,
   Code2,
   Cpu,
-  Dna,
   Layers,
   Play,
+  Recycle,
   Rocket,
 } from "lucide-react";
 import type { DivisionItem, ProductItem } from "../data/siteData";
@@ -84,8 +84,8 @@ export function DivisionIcon({ iconKey }: { iconKey: DivisionItem["iconKey"] }) 
 
 export function ProductIcon({ iconKey }: { iconKey: ProductItem["iconKey"] }) {
   switch (iconKey) {
-    case "deepgenelens":
-      return <Dna className="h-11 w-11 text-[#D90416]" strokeWidth={1.9} />;
+    case "sportrecycle":
+      return <Recycle className="h-11 w-11 text-[#D90416]" strokeWidth={1.9} />;
     case "cpi":
       return (
         <svg

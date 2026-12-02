@@ -16,7 +16,7 @@ export interface ProductItem {
   title: string;
   description: string;
   tags: string[];
-  iconKey: "deepgenelens" | "cpi" | "bustrack" | "codeclash" | "haltcharge" | "solutions";
+  iconKey: "sportrecycle" | "cpi" | "bustrack" | "codeclash" | "haltcharge" | "solutions";
   inquirySubject: string;
 }
 
@@ -113,12 +113,12 @@ export const DIVISIONS: DivisionItem[] = [
 
 export const PRODUCTS: ProductItem[] = [
   {
-    id: "deepgenelens",
-    title: "DeepGeneLens",
-    description: "AI-based disease prediction from DNA sequences.",
-    tags: ["AI/ML", "Bioinformatics", "Healthcare"],
-    iconKey: "deepgenelens",
-    inquirySubject: "Product Inquiry — DeepGeneLens",
+    id: "sport-recycle",
+    title: "Sport Recycle",
+    description: "Multi-club marketplace platform for new and pre-owned sports equipment.",
+    tags: ["Marketplace", "Sports Clubs", "Reuse"],
+    iconKey: "sportrecycle",
+    inquirySubject: "Product Inquiry — Sport Recycle",
   },
   {
     id: "cpi-platform",
@@ -169,7 +169,7 @@ export const CONTACT_SUBJECT_OPTIONS = [
   "Kygon Media — Branding & Creative",
   "Kygon Innovation — R&D & Prototypes",
   "Kygon Ventures — Partnerships",
-  "Product Inquiry — DeepGeneLens",
+  "Product Inquiry — Sport Recycle",
   "Product Inquiry — CPI Platform",
   "Product Inquiry — Kygon BusTrack",
   "Product Inquiry — CodeClash",
