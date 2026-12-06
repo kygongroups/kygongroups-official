@@ -24,7 +24,7 @@ app.post("/api/contact", async (req, res) => {
     console.error("Contact submission error:", error);
     res.status(500).json({
       ok: false,
-      error: "Unable to process your request right now. Please email contact@kygongroups.com directly.",
+      error: "Unable to process your request right now. Please email kygongroups@gmail.com directly.",
     });
   }
 });

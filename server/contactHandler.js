@@ -54,7 +54,7 @@ async function dispatchEmail(entry) {
   const smtpHost = process.env.SMTP_HOST?.trim();
   const smtpUser = process.env.SMTP_USER?.trim();
   const smtpPass = process.env.SMTP_PASS?.trim();
-  const toEmail = process.env.CONTACT_TO_EMAIL?.trim() || "contact@kygongroups.com";
+  const toEmail = process.env.CONTACT_TO_EMAIL?.trim() || "kygongroups@gmail.com";
 
   if (smtpHost && smtpUser && smtpPass) {
     const port = Number(process.env.SMTP_PORT || 587);

@@ -199,9 +199,10 @@ export const CONTACT_HIGHLIGHTS = [
 
 export const COMPANY_CONTACT = {
   location: "Chennai, Tamil Nadu, India",
-  email: "contact@kygongroups.com",
-  phone: "+91 93636 24212",
-  phoneHref: "tel:+919363624212",
+  email: "kygongroups@gmail.com",
+  phone: "+91 63841 24212",
+  phoneHref: "tel:+916384124212",
+  whatsappNumber: "916384124212",
   hours: "Mon – Sat  |  9:30 AM – 6:30 PM",
 };
 

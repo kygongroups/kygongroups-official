@@ -15,7 +15,11 @@ import {
   Zap,
 } from "lucide-react";
 import aboutBuilding from "../../assets/about-building.png";
-import { CONTACT_HIGHLIGHTS, CONTACT_SUBJECT_OPTIONS } from "../../data/siteData";
+import {
+  COMPANY_CONTACT,
+  CONTACT_HIGHLIGHTS,
+  CONTACT_SUBJECT_OPTIONS,
+} from "../../data/siteData";
 import { useSiteFlow } from "../../context/SiteFlowContext";
 import { KYGON_EASE, PulsingDot, ScrollReveal } from "../MotionPrimitives";
 
@@ -67,9 +71,8 @@ export function ContactSection() {
   const [fieldErrors, setFieldErrors] = useState<Partial<Record<keyof FormState, string>>>({});
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [submitSuccess, setSubmitSuccess] = useState<{
-    id: string;
     message: string;
-    emailDelivered: boolean;
+    whatsappUrl: string;
   } | null>(null);
 
   const handleChange = (field: keyof FormState, value: string) => {
@@ -80,40 +83,70 @@ export function ContactSection() {
     if (submitError) setSubmitError(null);
   };
 
-  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    setSubmitting(true);
     setSubmitError(null);
     setFieldErrors({});
 
-    try {
-      const response = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(form),
-      });
+    const name = form.name.trim();
+    const email = form.email.trim();
+    const subject = form.subject.trim();
+    const message = form.message.trim();
 
-      const data = await response.json();
-
-      if (!response.ok || !data.ok) {
-        if (data.errors) setFieldErrors(data.errors);
-        setSubmitError(data.error || "Please verify your details and try again.");
-        return;
-      }
-
-      setSubmitSuccess({
-        id: data.id,
-        message: data.message,
-        emailDelivered: Boolean(data.emailDelivered),
-      });
-      setForm({ name: "", email: "", subject: "", message: "" });
-    } catch {
-      setSubmitError(
-        "Unable to connect to the contact server. Please ensure the server is running or email contact@kygongroups.com."
-      );
-    } finally {
-      setSubmitting(false);
+    const errors: Partial<Record<keyof FormState, string>> = {};
+    if (name.length < 2 || name.length > 120) {
+      errors.name = "Please enter your full name (2–120 characters).";
     }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 180) {
+      errors.email = "Please enter a valid email address.";
+    }
+    if (subject.length < 2 || subject.length > 160) {
+      errors.subject = "Please select a subject.";
+    }
+    if (message.length < 10 || message.length > 4000) {
+      errors.message = "Please enter a message (at least 10 characters).";
+    }
+
+    if (Object.keys(errors).length > 0) {
+      setFieldErrors(errors);
+      setSubmitError("Please check the highlighted fields and try again.");
+      return;
+    }
+
+    setSubmitting(true);
+
+    const whatsappText = [
+      "Hello Kygon Groups,",
+      "",
+      `Name: ${name}`,
+      `Email: ${email}`,
+      `Subject: ${subject}`,
+      `Message: ${message}`,
+    ].join("\n");
+
+    const whatsappUrl = `https://wa.me/${COMPANY_CONTACT.whatsappNumber}?text=${encodeURIComponent(
+      whatsappText
+    )}`;
+
+    // Open WhatsApp synchronously during user interaction to avoid popup blocking
+    const opened = window.open(whatsappUrl, "_blank", "noopener,noreferrer");
+    if (!opened) {
+      window.location.href = whatsappUrl;
+    }
+
+    // Best-effort backend log/email sync when server is running
+    fetch("/api/contact", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ name, email, subject, message }),
+    }).catch(() => {});
+
+    setSubmitSuccess({
+      message: `Your message is ready in WhatsApp (${COMPANY_CONTACT.phone}). If WhatsApp didn't open automatically, use the button below.`,
+      whatsappUrl,
+    });
+    setForm({ name: "", email: "", subject: "", message: "" });
+    setSubmitting(false);
   };
 
   return (
@@ -237,8 +270,17 @@ export function ContactSection() {
                     <div className="flex items-start gap-3">
                       <CheckCircle2 className="w-5 h-5 text-[#D90416] shrink-0 mt-0.5" />
                       <div>
-                        <p className="font-bold">Message Received ({submitSuccess.id})</p>
+                        <p className="font-bold">Redirecting to WhatsApp</p>
                         <p className="mt-0.5 text-[#3F3F46]">{submitSuccess.message}</p>
+                        <a
+                          href={submitSuccess.whatsappUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="mt-2.5 inline-flex items-center gap-1.5 rounded-full bg-[#D90416] hover:bg-[#B80312] px-4 py-1.5 text-[12.5px] font-semibold text-white transition-colors"
+                        >
+                          <Send className="w-3.5 h-3.5" />
+                          <span>Open WhatsApp Chat</span>
+                        </a>
                       </div>
                     </div>
                   </motion.div>
